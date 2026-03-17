@@ -11,10 +11,13 @@ namespace SnapTrace
         public string Sender { get; protected set; }
         public string Timestamp { get; protected set; }
 
+        private static int TotalNotificationsCreated = 0;
+
         public BaseNotification(string pSender, string pTimestamp)
         {
             Sender = pSender;
             Timestamp = pTimestamp;
+            TotalNotificationsCreated++;
         }
 
         // Abstract: No body. Subclasses MUST implement this. 
@@ -24,6 +27,11 @@ namespace SnapTrace
         public virtual string GetSummary()
         {
             return $"From {Sender} at {Timestamp}";
+        }
+
+        public static int GetTotalCount()
+        {
+            return TotalNotificationsCreated;
         }
     }
 
